@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator — MOHAMED FAIZAAN B</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex items-center justify-center p-4">
+
+  <main class="bg-zinc-900 border border-zinc-800 w-full max-w-xs sm:max-w-sm rounded-3xl shadow-2xl p-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="text-lg font-bold text-emerald-400">Calculator</h1>
+      <span class="text-xs text-zinc-400">Standard Mode</span>
+    </div>
+
+    <!-- Display Screen -->
+    <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 mb-5 text-right overflow-hidden">
+      <p id="expressionDisplay" class="text-xs text-zinc-400 min-h-[18px] truncate"></p>
+      <p id="mainDisplay" class="text-3xl font-extrabold text-white mt-1 truncate">0</p>
+      <p id="errorBanner" class="hidden text-xs text-rose-400 font-medium mt-1"></p>
+    </div>
+
+    <!-- Keypad Grid -->
+    <div id="keypad" class="grid grid-cols-4 gap-2.5">
+      <button type="button" data-action="clear" class="col-span-2 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 py-3.5 rounded-xl font-semibold transition cursor-pointer">
+        AC
+      </button>
+      <button type="button" data-action="delete" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 py-3.5 rounded-xl font-semibold transition cursor-pointer">
+        DEL
+      </button>
+      <button type="button" data-operator="/" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 py-3.5 rounded-xl font-bold text-lg transition cursor-pointer">
+        ÷
+      </button>
+
+      <button type="button" data-number="7" class="bg-zinc-800/80 hover:bg-zinc-700 py-3.5 rounded-xl font-semibold text-lg transition cursor-pointer">7</button>
+      <button type="button" data-number="8" class="bg-zinc-800/80 hover:bg-zinc-700 py-3.5 rounded-xl font-semibold text-lg transition cursor-pointer">8</button>
+      <button type="button" data-number="9" class="bg-zinc-800/80 hover:bg-zinc-700 py-3.5 rounded-xl font-semibold text-lg transition cursor-pointer">9</button>
+      <button type="button" data-operator="*" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 py-3.5 rounded-xl font-bold text-lg transition cursor-pointer">
+        ×
+      </button>
+
+      <button type="button" data-number="4" class="bg-zinc-800/80 hover:bg-zinc-700 py-3.5 rounded-xl font-semibold text-lg transition cursor-pointer">4</button>
+      <button type="button" data-number="5" class="bg-zinc-800/80 hover:bg-zinc-700 py-3.5 rounded-xl font-semibold text-lg transition cursor-pointer">5</button>
+      <button type="button" data-number="6" class="bg-zinc-800/80 hover:bg-zinc-700 py-3.5 rounded-xl font-semibold text-lg transition cursor-pointer">6</button>
+      <button type="button" data-operator="-" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 py-3.5 rounded-xl font-bold text-lg transition cursor-pointer">
+        −
+      </button>
+
+      <button type="button" data-number="1" class="bg-zinc-800/80 hover:bg-zinc-700 py-3.5 rounded-xl font-semibold text-lg transition cursor-pointer">1</button>
+      <button type="button" data-number="2" class="bg-zinc-800/80 hover:bg-zinc-700 py-3.5 rounded-xl font-semibold text-lg transition cursor-pointer">2</button>
+      <button type="button" data-number="3" class="bg-zinc-800/80 hover:bg-zinc-700 py-3.5 rounded-xl font-semibold text-lg transition cursor-pointer">3</button>
+      <button type="button" data-operator="+" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 py-3.5 rounded-xl font-bold text-lg transition cursor-pointer">
+        +
+      </button>
+
+      <button type="button" data-operator="%" class="bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 py-3.5 rounded-xl font-semibold text-lg transition cursor-pointer">
+        %
+      </button>
+      <button type="button" data-number="0" class="bg-zinc-800/80 hover:bg-zinc-700 py-3.5 rounded-xl font-semibold text-lg transition cursor-pointer">0</button>
+      <button type="button" data-number="." class="bg-zinc-800/80 hover:bg-zinc-700 py-3.5 rounded-xl font-semibold text-lg transition cursor-pointer">.</button>
+      <button type="button" data-action="equals" class="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 py-3.5 rounded-xl font-extrabold text-lg transition cursor-pointer">
+        =
+      </button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
